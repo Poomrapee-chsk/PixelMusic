@@ -475,6 +475,7 @@ class MusicRepositoryImpl @Inject constructor(
         StorageFilter.ONLINE -> 2
         StorageFilter.DOWNLOADED_ONLY -> 3
         StorageFilter.ALL_DEDUPLICATED -> 4
+        StorageFilter.NAVIDROME -> 5
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

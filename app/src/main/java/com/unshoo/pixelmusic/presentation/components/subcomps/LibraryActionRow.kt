@@ -38,6 +38,7 @@ import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.FilterList
 import androidx.compose.material.icons.rounded.Cloud
+import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Dataset
 import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.Download
@@ -345,12 +346,14 @@ fun LibraryActionRow(
                          com.unshoo.pixelmusic.data.model.StorageFilter.ONLINE -> Icons.Rounded.Cloud
                          com.unshoo.pixelmusic.data.model.StorageFilter.OFFLINE -> Icons.Rounded.PhoneAndroid
                          com.unshoo.pixelmusic.data.model.StorageFilter.DOWNLOADED_ONLY -> Icons.Rounded.Download
+                         com.unshoo.pixelmusic.data.model.StorageFilter.NAVIDROME -> Icons.Rounded.Dns
                      }
                      val tooltipText = when(currentStorageFilter) {
                          com.unshoo.pixelmusic.data.model.StorageFilter.ALL, com.unshoo.pixelmusic.data.model.StorageFilter.ALL_DEDUPLICATED -> stringResource(R.string.library_storage_filter_all_songs)
                          com.unshoo.pixelmusic.data.model.StorageFilter.ONLINE -> stringResource(R.string.library_storage_filter_online)
                          com.unshoo.pixelmusic.data.model.StorageFilter.OFFLINE -> stringResource(R.string.library_storage_filter_offline)
                          com.unshoo.pixelmusic.data.model.StorageFilter.DOWNLOADED_ONLY -> stringResource(R.string.library_storage_filter_downloaded_only)
+                         com.unshoo.pixelmusic.data.model.StorageFilter.NAVIDROME -> stringResource(R.string.library_storage_filter_navidrome)
                      }
                      val tooltipState = rememberTooltipState()
 

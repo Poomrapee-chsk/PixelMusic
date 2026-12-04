@@ -467,13 +467,13 @@ interface MusicDao {
         INNER JOIN songs_fts ON songs_fts.rowid = songs.id
         WHERE (:applyDirectoryFilter = 0 OR songs.id < 0 OR songs.parent_directory_path IN (:allowedParentDirs))
         AND (
-            songs.source_type = 0
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -491,13 +491,13 @@ interface MusicDao {
         SELECT * FROM songs
         WHERE (:applyDirectoryFilter = 0 OR id < 0 OR parent_directory_path IN (:allowedParentDirs))
         AND (
-            source_type = 0
+            source_type IN (0, 5)
             OR is_favorite = 1
             OR CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -638,6 +638,10 @@ interface MusicDao {
                 AND source_type != 0
             )
             OR (
+                :filterMode = 5
+                AND source_type = 5
+            )
+            OR (
                 :filterMode = 3
                 AND (file_path IS NOT NULL AND file_path != '')
             )
@@ -677,6 +681,10 @@ interface MusicDao {
             OR (
                 :filterMode = 2
                 AND source_type != 0
+            )
+            OR (
+                :filterMode = 5
+                AND source_type = 5
             )
             OR (
                 :filterMode = 3
@@ -735,6 +743,10 @@ interface MusicDao {
                 AND songs.source_type != 0
             )
             OR (
+                :filterMode = 5
+                AND songs.source_type = 5
+            )
+            OR (
                 :filterMode = 3
                 AND (songs.file_path IS NOT NULL AND songs.file_path != '')
             )
@@ -782,13 +794,13 @@ interface MusicDao {
         SELECT * FROM songs
         WHERE (:applyDirectoryFilter = 0 OR id < 0 OR parent_directory_path IN (:allowedParentDirs))
         AND (
-            source_type = 0 
+            source_type IN (0, 5)
             OR is_favorite = 1 
             OR CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -802,6 +814,10 @@ interface MusicDao {
             OR (
                 :filterMode = 2
                 AND source_type != 0
+            )
+            OR (
+                :filterMode = 5
+                AND source_type = 5
             )
             OR (
                 :filterMode = 3
@@ -852,13 +868,13 @@ interface MusicDao {
         FROM songs
         WHERE (:applyDirectoryFilter = 0 OR id < 0 OR parent_directory_path IN (:allowedParentDirs))
         AND (
-            source_type = 0 
+            source_type IN (0, 5)
             OR is_favorite = 1 
             OR CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -872,6 +888,10 @@ interface MusicDao {
             OR (
                 :filterMode = 2
                 AND source_type != 0
+            )
+            OR (
+                :filterMode = 5
+                AND source_type = 5
             )
             OR (
                 :filterMode = 3
@@ -938,6 +958,10 @@ interface MusicDao {
                 AND songs.source_type != 0
             )
             OR (
+                :filterMode = 5
+                AND songs.source_type = 5
+            )
+            OR (
                 :filterMode = 3
                 AND (songs.file_path IS NOT NULL AND songs.file_path != '')
             )
@@ -994,6 +1018,10 @@ interface MusicDao {
                 AND songs.source_type != 0
             )
             OR (
+                :filterMode = 5
+                AND songs.source_type = 5
+            )
+            OR (
                 :filterMode = 3
                 AND (songs.file_path IS NOT NULL AND songs.file_path != '')
             )
@@ -1035,6 +1063,10 @@ interface MusicDao {
             OR (
                 :filterMode = 2
                 AND songs.source_type != 0
+            )
+            OR (
+                :filterMode = 5
+                AND songs.source_type = 5
             )
             OR (
                 :filterMode = 3
@@ -1096,6 +1128,10 @@ interface MusicDao {
                 AND songs.source_type != 0
             )
             OR (
+                :filterMode = 5
+                AND songs.source_type = 5
+            )
+            OR (
                 :filterMode = 3
                 AND (songs.file_path IS NOT NULL AND songs.file_path != '')
             )
@@ -1131,13 +1167,13 @@ interface MusicDao {
         INNER JOIN songs_fts ON songs_fts.rowid = songs.id
         WHERE (:applyDirectoryFilter = 0 OR songs.id < 0 OR songs.parent_directory_path IN (:allowedParentDirs))
         AND (
-            songs.source_type = 0
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1169,13 +1205,13 @@ interface MusicDao {
         INNER JOIN songs_fts ON songs_fts.rowid = songs.id
         WHERE (:applyDirectoryFilter = 0 OR songs.id < 0 OR songs.parent_directory_path IN (:allowedParentDirs))
         AND (
-            songs.source_type = 0
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1198,13 +1234,13 @@ interface MusicDao {
         SELECT * FROM songs
         WHERE (:applyDirectoryFilter = 0 OR id < 0 OR parent_directory_path IN (:allowedParentDirs))
         AND (
-            source_type = 0
+            source_type IN (0, 5)
             OR is_favorite = 1
             OR CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1227,13 +1263,13 @@ interface MusicDao {
         SELECT * FROM songs
         WHERE (:applyDirectoryFilter = 0 OR id < 0 OR parent_directory_path IN (:allowedParentDirs))
         AND (
-            source_type = 0
+            source_type IN (0, 5)
             OR is_favorite = 1
             OR CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1317,13 +1353,13 @@ interface MusicDao {
         INNER JOIN albums ON albums.id = songs.album_id
         WHERE (:applyDirectoryFilter = 0 OR songs.id < 0 OR songs.parent_directory_path IN (:allowedParentDirs))
         AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1337,6 +1373,10 @@ interface MusicDao {
             OR (
                 :filterMode = 2
                 AND songs.source_type != 0
+            )
+            OR (
+                :filterMode = 5
+                AND songs.source_type = 5
             )
             OR (
                 :filterMode = 3
@@ -1392,13 +1432,13 @@ interface MusicDao {
         INNER JOIN albums ON albums.id = songs.album_id
         WHERE (:applyDirectoryFilter = 0 OR songs.id < 0 OR songs.parent_directory_path IN (:allowedParentDirs))
         AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1412,6 +1452,10 @@ interface MusicDao {
             OR (
                 :filterMode = 2
                 AND songs.source_type != 0
+            )
+            OR (
+                :filterMode = 5
+                AND songs.source_type = 5
             )
             OR (
                 :filterMode = 3
@@ -1480,13 +1524,13 @@ interface MusicDao {
         INNER JOIN albums ON albums.id = songs.album_id
         WHERE (:applyDirectoryFilter = 0 OR songs.id < 0 OR songs.parent_directory_path IN (:allowedParentDirs))
         AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1500,6 +1544,10 @@ interface MusicDao {
             OR (
                 :filterMode = 2
                 AND songs.source_type != 0
+            )
+            OR (
+                :filterMode = 5
+                AND songs.source_type = 5
             )
             OR (
                 :filterMode = 3
@@ -1618,13 +1666,13 @@ interface MusicDao {
         INNER JOIN albums ON albums.id = songs.album_id
         WHERE (:applyDirectoryFilter = 0 OR songs.id < 0 OR songs.parent_directory_path IN (:allowedParentDirs))
         AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1712,13 +1760,13 @@ interface MusicDao {
     @Query("""
         SELECT DISTINCT artists.* FROM artists
         LEFT JOIN songs ON artists.id = songs.artist_id AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1738,13 +1786,13 @@ interface MusicDao {
         FROM artists
         LEFT JOIN song_artist_cross_ref ON song_artist_cross_ref.artist_id = artists.id
         LEFT JOIN songs ON song_artist_cross_ref.song_id = songs.id AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1762,6 +1810,10 @@ interface MusicDao {
                    OR (
                        :filterMode = 2
                        AND songs.source_type != 0
+                   )
+                   OR (
+                       :filterMode = 5
+                       AND songs.source_type = 5
                    )
                    OR (
                        :filterMode = 3
@@ -1810,13 +1862,13 @@ interface MusicDao {
         FROM artists
         LEFT JOIN song_artist_cross_ref ON song_artist_cross_ref.artist_id = artists.id
         LEFT JOIN songs ON song_artist_cross_ref.song_id = songs.id AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1842,13 +1894,13 @@ interface MusicDao {
         FROM artists
         LEFT JOIN song_artist_cross_ref ON song_artist_cross_ref.artist_id = artists.id
         LEFT JOIN songs ON song_artist_cross_ref.song_id = songs.id AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1866,6 +1918,10 @@ interface MusicDao {
                    OR (
                        :filterMode = 2
                        AND songs.source_type != 0
+                   )
+                   OR (
+                       :filterMode = 5
+                       AND songs.source_type = 5
                    )
                    OR (
                        :filterMode = 3
@@ -1919,13 +1975,13 @@ interface MusicDao {
     @Query("""
         SELECT DISTINCT artists.* FROM artists
         LEFT JOIN songs ON artists.id = songs.artist_id AND (
-            songs.source_type = 0
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1943,13 +1999,13 @@ interface MusicDao {
     @Query("""
         SELECT DISTINCT artists.* FROM artists
         LEFT JOIN songs ON artists.id = songs.artist_id AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -1975,13 +2031,13 @@ interface MusicDao {
         FROM artists
         LEFT JOIN song_artist_cross_ref ON song_artist_cross_ref.artist_id = artists.id
         LEFT JOIN songs ON song_artist_cross_ref.song_id = songs.id AND (
-            songs.source_type = 0 
+            songs.source_type IN (0, 5)
             OR songs.is_favorite = 1 
             OR CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs)
             OR songs.artist_id IN (
                 SELECT id FROM artists WHERE channel_id IS NOT NULL AND channel_id != ''
                 UNION
-                SELECT artist_id FROM songs WHERE source_type = 0 OR is_favorite = 1
+                SELECT artist_id FROM songs WHERE source_type IN (0, 5) OR is_favorite = 1
                 UNION
                 SELECT artist_id FROM songs WHERE CAST(songs.id AS TEXT) IN (SELECT song_id FROM playlist_songs) GROUP BY artist_id HAVING COUNT(id) > 3
             )
@@ -2324,6 +2380,10 @@ interface MusicDao {
             OR (
                 :filterMode = 2
                 AND songs.source_type != 0
+            )
+            OR (
+                :filterMode = 5
+                AND songs.source_type = 5
             )
             OR (
                 :filterMode = 3

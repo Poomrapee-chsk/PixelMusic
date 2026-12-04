@@ -2356,7 +2356,8 @@ class PlayerViewModel @Inject constructor(
         val current = _playerUiState.value.currentStorageFilter
         val next = when (current) {
             com.unshoo.pixelmusic.data.model.StorageFilter.ALL, com.unshoo.pixelmusic.data.model.StorageFilter.ALL_DEDUPLICATED -> com.unshoo.pixelmusic.data.model.StorageFilter.ONLINE
-            com.unshoo.pixelmusic.data.model.StorageFilter.ONLINE -> com.unshoo.pixelmusic.data.model.StorageFilter.OFFLINE
+            com.unshoo.pixelmusic.data.model.StorageFilter.ONLINE -> com.unshoo.pixelmusic.data.model.StorageFilter.NAVIDROME
+            com.unshoo.pixelmusic.data.model.StorageFilter.NAVIDROME -> com.unshoo.pixelmusic.data.model.StorageFilter.OFFLINE
             com.unshoo.pixelmusic.data.model.StorageFilter.OFFLINE -> com.unshoo.pixelmusic.data.model.StorageFilter.DOWNLOADED_ONLY
             com.unshoo.pixelmusic.data.model.StorageFilter.DOWNLOADED_ONLY -> com.unshoo.pixelmusic.data.model.StorageFilter.ALL
         }

@@ -1445,6 +1445,8 @@ constructor(
             when (preferences[PreferencesKeys.LAST_STORAGE_FILTER]) {
                 "ONLINE"  -> StorageFilter.ONLINE
                 "OFFLINE" -> StorageFilter.OFFLINE
+                "DOWNLOADED_ONLY" -> StorageFilter.DOWNLOADED_ONLY
+                "NAVIDROME" -> StorageFilter.NAVIDROME
                 else      -> StorageFilter.ALL
             }
         }

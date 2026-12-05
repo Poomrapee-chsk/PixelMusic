@@ -11,7 +11,10 @@ enum class StorageFilter(val value: Int) {
      * already in the local library. Never selected directly by the user — it is what [ALL]
      * resolves to when the "Hide cloud duplicates" preference is on.
      */
-    ALL_DEDUPLICATED(4);
+    ALL_DEDUPLICATED(4),
+
+    /** Only songs synced from a Navidrome/Subsonic server. */
+    NAVIDROME(5);
 
     companion object {
         fun resolve(filter: StorageFilter, hideLocalMedia: Boolean, hideCloudDuplicates: Boolean): StorageFilter =

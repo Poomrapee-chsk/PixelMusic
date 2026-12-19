@@ -21,6 +21,7 @@ import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.datasource.cache.CacheDataSource
+import unshoo.ianshulyadav.pixelmusic.innertube.utils.StreamClientUtils
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
@@ -708,7 +709,23 @@ class DualPlayerEngine @Inject constructor(
             }
         }
         
-        val baseDataSourceFactory = DefaultDataSource.Factory(context)
+        val rawDataSourceFactory = DefaultDataSource.Factory(context)
+        // YouTube stream URLs are bound to the client that requested them (`c` query param).
+        // googlevideo answers 403 unless User-Agent/Origin/Referer match that client, so apply
+        // the same request profile that YoutubeHelper.validateStatus() probes with.
+        val youtubeHeaderResolver = object : ResolvingDataSource.Resolver {
+            override fun resolveDataSpec(dataSpec: DataSpec): DataSpec {
+                val host = dataSpec.uri.host.orEmpty()
+                if (!host.endsWith(".googlevideo.com") && !host.endsWith(".youtube.com")) return dataSpec
+                val profile = StreamClientUtils.resolveRequestProfile(dataSpec.uri.toString())
+                val headers = HashMap(dataSpec.httpRequestHeaders)
+                headers["User-Agent"] = profile.userAgent
+                profile.origin?.let { headers["Origin"] = it }
+                profile.referer?.let { headers["Referer"] = it }
+                return dataSpec.withRequestHeaders(headers)
+            }
+        }
+        val baseDataSourceFactory = ResolvingDataSource.Factory(rawDataSourceFactory, youtubeHeaderResolver)
         val cacheDataSourceFactory = CacheDataSource.Factory()
             .setCache(exoCache.cache)
             .setUpstreamDataSourceFactory(baseDataSourceFactory)

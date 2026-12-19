@@ -629,6 +629,18 @@ fun AppNavigation(
             }
 
             composable(
+                Screen.Logs.route,
+                enterTransition = { enterTransition() },
+                exitTransition = { exitTransition() },
+                popEnterTransition = { popEnterTransition() },
+                popExitTransition = { popExitTransition() },
+            ) {
+                ScreenWrapper(navController = navController, playerViewModel = playerViewModel) {
+                    com.unshoo.pixelmusic.presentation.screens.LogsScreen(navController = navController)
+                }
+            }
+
+            composable(
                 Screen.YoutubeAuth.route,
                 enterTransition = { enterTransition() },
                 exitTransition = { exitTransition() },

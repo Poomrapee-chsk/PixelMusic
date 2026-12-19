@@ -1341,6 +1341,15 @@ class MusicService : MediaLibraryService() {
         override fun onPlaybackStateChanged(playbackState: Int) {
             Timber.tag(TAG).d("Playback state changed: $playbackState")
             val player = mediaSession?.player ?: engine.masterPlayer
+            Timber.tag(TAG).i(
+                "Playback state -> ${when (playbackState) {
+                    Player.STATE_IDLE -> "IDLE"
+                    Player.STATE_BUFFERING -> "BUFFERING"
+                    Player.STATE_READY -> "READY"
+                    Player.STATE_ENDED -> "ENDED"
+                    else -> playbackState.toString()
+                }} for '${player.currentMediaItem?.mediaMetadata?.title}'"
+            )
             if (playbackState == Player.STATE_ENDED) {
                 listeningStatsTracker.finalizeCurrentSession()
                 val mediaItem = player.currentMediaItem
@@ -1510,7 +1519,18 @@ class MusicService : MediaLibraryService() {
         }
 
         override fun onPlayerError(error: PlaybackException) {
-            Timber.tag(TAG).e(error, "Error en el reproductor: ")
+            val item = (mediaSession?.player ?: engine.masterPlayer).currentMediaItem
+            val uri = item?.localConfiguration?.uri
+            // Log scheme/host/path only: query strings may carry auth tokens.
+            val safeUri = uri?.let { "${it.scheme}://${it.host.orEmpty()}${it.path.orEmpty()}" }
+            val causes = generateSequence<Throwable>(error) { it.cause }
+                .drop(1).take(4).joinToString(" <- ") { "${it.javaClass.simpleName}: ${it.message}" }
+            Timber.tag(TAG).e(
+                error,
+                "Playback error ${error.errorCodeName} (${error.errorCode}) for " +
+                    "'${item?.mediaMetadata?.title}' id=${item?.mediaId} uri=$safeUri" +
+                    if (causes.isNotEmpty()) " cause=$causes" else ""
+            )
         }
     }
 

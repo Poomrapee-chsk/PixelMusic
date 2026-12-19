@@ -60,6 +60,7 @@ sealed class Screen(val route: String) {
     object WordDelimiterConfig : Screen("word_delimiter_config")
     object Equalizer : Screen("equalizer")
     object DeviceCapabilities : Screen("device_capabilities")
+    object Logs : Screen("logs")
     object YoutubeAuth : Screen("youtube_auth")
 
 }

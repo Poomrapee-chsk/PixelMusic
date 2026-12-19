@@ -251,4 +251,15 @@
     <string name="player_menu_add_to_playlist">Add to Playlist</string>
     <string name="cd_player_more_options">More options</string>
     <string name="cd_player_theme">Change theme</string>
+
+    <string name="logs_title">Logs</string>
+    <string name="logs_row_subtitle">View app and playback logs to diagnose problems</string>
+    <string name="logs_search_hint">Search logs</string>
+    <string name="logs_copy">Copy logs</string>
+    <string name="logs_copied">Logs copied</string>
+    <string name="logs_share">Share logs</string>
+    <string name="logs_clear">Clear logs</string>
+    <string name="logs_filter_playback">Playback</string>
+    <string name="logs_count">%1$d of %2$d entries</string>
+    <string name="logs_empty">No log entries match.</string>
 </resources>

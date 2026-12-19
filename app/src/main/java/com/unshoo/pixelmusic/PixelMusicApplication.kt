@@ -136,6 +136,14 @@ class PixelMusicApplication : Application(), ImageLoaderFactory, Configuration.P
             CrashHandler.install(this)
         }
 
+        // In-app log viewer (Settings > Logs). Kept in release too so playback problems can be diagnosed.
+        com.unshoo.pixelmusic.utils.logging.AppLogStore.init(this)
+        Timber.plant(
+            com.unshoo.pixelmusic.utils.logging.AppLogTree(
+                if (BuildConfig.DEBUG) android.util.Log.DEBUG else android.util.Log.INFO
+            )
+        )
+
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         } else {

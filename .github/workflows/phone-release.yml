@@ -46,7 +46,7 @@ jobs:
           echo "TELEGRAM_API_HASH=${{ secrets.TELEGRAM_API_HASH }}" >> local.properties
 
       - name: Build all split + universal release APKs
-        run: ./gradlew :app:assembleRelease :wear:assembleRelease -Ppixelmusic.enableAbiSplits=true
+        run: ./gradlew :app:assembleRelease -Ppixelmusic.enableAbiSplits=true
 
       # ── Read version from gradle.properties (single source of truth) ──────────
       - name: Read version name
@@ -79,26 +79,40 @@ jobs:
             app/build/outputs/apk/release/app-arm64-v8a-release.apk \
             app/build/outputs/apk/release/app-armeabi-v7a-release.apk \
             app/build/outputs/apk/release/app-x86_64-release.apk \
-            app/build/outputs/apk/release/app-universal-release.apk \
-            wear/build/outputs/apk/release/wear-release.apk
+            app/build/outputs/apk/release/app-universal-release.apk
           do
             echo "Verifying $apk..."
             "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/aapt2" dump badging "$apk" > /dev/null
             "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/apksigner" verify --verbose "$apk"
           done
 
-      - name: Upload split APK artifacts
+      - name: Upload app-arm64-v8a-release.apk
         uses: actions/upload-artifact@v7
         with:
-          name: PixelMusic-phone-release-split-apks
-          path: |
-            app/build/outputs/apk/release/app-arm64-v8a-release.apk
-            app/build/outputs/apk/release/app-armeabi-v7a-release.apk
-            app/build/outputs/apk/release/app-x86_64-release.apk
-            app/build/outputs/apk/release/app-universal-release.apk
-            wear/build/outputs/apk/release/wear-release.apk
+          path: app/build/outputs/apk/release/app-arm64-v8a-release.apk
+          archive: false
           if-no-files-found: error
-          compression-level: 0
+
+      - name: Upload app-armeabi-v7a-release.apk
+        uses: actions/upload-artifact@v7
+        with:
+          path: app/build/outputs/apk/release/app-armeabi-v7a-release.apk
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload app-x86_64-release.apk
+        uses: actions/upload-artifact@v7
+        with:
+          path: app/build/outputs/apk/release/app-x86_64-release.apk
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload app-universal-release.apk
+        uses: actions/upload-artifact@v7
+        with:
+          path: app/build/outputs/apk/release/app-universal-release.apk
+          archive: false
+          if-no-files-found: error
 
       - name: Generate Changelog
         id: changelog
@@ -128,7 +142,6 @@ jobs:
             | `app-arm64-v8a-release.apk` | Modern phones (Pixel, Samsung, etc.) |
             | `app-armeabi-v7a-release.apk` | Older / budget ARM phones |
             | `app-x86_64-release.apk` | Emulators & Chromebooks |
-            | `wear-release.apk` | Standalone smartwatch app (Wear OS 3.0+) |
 
             **Commit:** ${{ github.sha }}
           files: |
@@ -136,7 +149,6 @@ jobs:
             app/build/outputs/apk/release/app-armeabi-v7a-release.apk
             app/build/outputs/apk/release/app-x86_64-release.apk
             app/build/outputs/apk/release/app-universal-release.apk
-            wear/build/outputs/apk/release/wear-release.apk
           draft: false
           prerelease: false
           make_latest: true

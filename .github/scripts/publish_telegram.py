@@ -64,15 +64,14 @@ async def publish():
         f"Commit by: {commit_author}\n"
         f"Commit message:\n<blockquote>{commit_message}</blockquote>\n"
         f"Commit hash: #{commit_sha[:7]}\n"
-        f"Device: mobile, wearos\n"
+        f"Device: mobile\n"
         f"ABI: arm64, armeabi, universal, x86_64\n"
-        f"Files: 5\n"
+        f"Files: 4\n"
         f"Android >= 11"
     )
 
     apks = [
-        ("wear/build/outputs/apk/release/wear-release.apk",           "app-wearos-release.apk",          caption),
-        ("app/build/outputs/apk/release/app-arm64-v8a-release.apk",   "app-mobile-arm64-release.apk",    ""),
+        ("app/build/outputs/apk/release/app-arm64-v8a-release.apk",   "app-mobile-arm64-release.apk",    caption),
         ("app/build/outputs/apk/release/app-armeabi-v7a-release.apk", "app-mobile-armeabi-release.apk",  ""),
         ("app/build/outputs/apk/release/app-x86_64-release.apk",      "app-mobile-x86_64-release.apk",   ""),
         ("app/build/outputs/apk/release/app-universal-release.apk",   "app-mobile-universal-release.apk",""),

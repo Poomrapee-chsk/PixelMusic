@@ -126,9 +126,6 @@ jobs:
       - name: Build Phone nightly release APKs
         run: gradle :app:assembleRelease -Ppixelmusic.enableAbiSplits=true
 
-      - name: Build Wear OS nightly release APK
-        run: gradle :wear:assembleRelease
-
       - name: Verify Phone nightly split APKs
         run: |
           BUILD_TOOLS_VERSION="$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
@@ -142,17 +139,36 @@ jobs:
             "$ANDROID_HOME/build-tools/$BUILD_TOOLS_VERSION/apksigner" verify --verbose "$apk"
           done
 
-      - name: Upload Phone nightly split APK artifacts
+      - name: Upload app-arm64-v8a-release.apk
         uses: actions/upload-artifact@v7
         with:
-          name: PixelMusic-phone-nightly-${{ needs.changes.outputs.short-sha }}
-          path: |
-            app/build/outputs/apk/release/app-arm64-v8a-release.apk
-            app/build/outputs/apk/release/app-armeabi-v7a-release.apk
-            app/build/outputs/apk/release/app-x86_64-release.apk
-            app/build/outputs/apk/release/app-universal-release.apk
+          path: app/build/outputs/apk/release/app-arm64-v8a-release.apk
+          archive: false
           if-no-files-found: error
-          compression-level: 0
+          retention-days: 14
+
+      - name: Upload app-armeabi-v7a-release.apk
+        uses: actions/upload-artifact@v7
+        with:
+          path: app/build/outputs/apk/release/app-armeabi-v7a-release.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload app-x86_64-release.apk
+        uses: actions/upload-artifact@v7
+        with:
+          path: app/build/outputs/apk/release/app-x86_64-release.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload app-universal-release.apk
+        uses: actions/upload-artifact@v7
+        with:
+          path: app/build/outputs/apk/release/app-universal-release.apk
+          archive: false
+          if-no-files-found: error
           retention-days: 14
 
       - name: Generate Changelog

@@ -722,7 +722,28 @@ class DualPlayerEngine @Inject constructor(
                 headers["User-Agent"] = profile.userAgent
                 profile.origin?.let { headers["Origin"] = it }
                 profile.referer?.let { headers["Referer"] = it }
-                return dataSpec.withRequestHeaders(headers)
+                var spec = dataSpec.withRequestHeaders(headers)
+
+                // googlevideo frequently rejects open-ended requests on client-bound URLs.
+                // Pin the request to an explicit byte range via the `range` query param,
+                // using the file size (`clen`) embedded in the URL.
+                val uri = dataSpec.uri
+                if (host.endsWith(".googlevideo.com") && uri.getQueryParameter("range") == null) {
+                    val clen = uri.getQueryParameter("clen")?.toLongOrNull()
+                    if (clen != null && clen > 0 && dataSpec.position < clen) {
+                        val end = if (dataSpec.length > 0) {
+                            minOf(clen - 1, dataSpec.position + dataSpec.length - 1)
+                        } else {
+                            clen - 1
+                        }
+                        spec = spec.withUri(
+                            uri.buildUpon()
+                                .appendQueryParameter("range", "${dataSpec.position}-$end")
+                                .build()
+                        )
+                    }
+                }
+                return spec
             }
         }
         val baseDataSourceFactory = ResolvingDataSource.Factory(rawDataSourceFactory, youtubeHeaderResolver)

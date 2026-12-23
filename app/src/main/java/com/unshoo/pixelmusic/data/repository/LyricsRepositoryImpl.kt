@@ -1065,7 +1065,10 @@ class LyricsRepositoryImpl @Inject constructor(
      */
     private suspend fun loadEmbeddedLyricsFromMetadata(song: Song): Lyrics? = withContext(Dispatchers.IO) {
         // Skip embedded lyrics for Telegram songs (not supported yet/streamed)
-        if (song.contentUriString.startsWith("telegram://") || song.contentUriString.isEmpty()) {
+        if (song.contentUriString.startsWith("telegram://") ||
+            song.contentUriString.startsWith("youtube://") ||
+            song.contentUriString.isEmpty()
+        ) {
             return@withContext null
         }
 

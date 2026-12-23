@@ -21,6 +21,8 @@ import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.datasource.cache.CacheDataSource
+import androidx.media3.datasource.okhttp.OkHttpDataSource
+import com.unshoo.pixelmusic.data.remote.youtube.YoutubeHelper
 import unshoo.ianshulyadav.pixelmusic.innertube.utils.StreamClientUtils
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
@@ -709,7 +711,17 @@ class DualPlayerEngine @Inject constructor(
             }
         }
         
-        val rawDataSourceFactory = DefaultDataSource.Factory(context)
+        // Use the same OkHttp stack (client, connection pool, stream proxy) that resolved and
+        // validated the stream URL. googlevideo URLs are bound to the requester, so fetching them
+        // through HttpURLConnection can 403 even when OkHttp's validation probe succeeded.
+        val streamHttpClient = YoutubeHelper.client.let { base ->
+            val proxy = unshoo.ianshulyadav.pixelmusic.innertube.YouTube.streamProxy
+            if (proxy != null) base.newBuilder().proxy(proxy).build() else base
+        }
+        val rawDataSourceFactory = DefaultDataSource.Factory(
+            context,
+            OkHttpDataSource.Factory(streamHttpClient)
+        )
         // YouTube stream URLs are bound to the client that requested them (`c` query param).
         // googlevideo answers 403 unless User-Agent/Origin/Referer match that client, so apply
         // the same request profile that YoutubeHelper.validateStatus() probes with.

@@ -41,6 +41,7 @@ import com.unshoo.pixelmusic.data.preferences.UserPreferencesRepository
 import com.unshoo.pixelmusic.data.preferences.SearchSource
 import com.unshoo.pixelmusic.data.repository.MusicRepository
 import kotlinx.coroutines.flow.first
+import com.unshoo.pixelmusic.data.remote.youtube.UmihiHelper
 
 /**
  * Pure YouTube Music search — all local library search removed.
@@ -188,7 +189,7 @@ class SearchStateHolder @Inject constructor(
         isLoadingMore = true
         scope?.launch(Dispatchers.IO) {
             try {
-                val result = YouTube.searchContinuation(token).getOrNull()
+                val result = YouTube.searchContinuation(token).logSearchFailure().getOrNull()
                 if (result != null) {
                     val pureYtMusicOnly = userPreferencesRepository.pureYtMusicOnlyFlow.first()
                     val newItems = mutableListOf<SearchResultItem>()
@@ -245,9 +246,9 @@ class SearchStateHolder @Inject constructor(
 
         when (filter) {
             SearchFilterType.ALL -> coroutineScope {
-                val songsDeferred = async { YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).getOrNull() }
-                val artistsDeferred = async { YouTube.search(query, YouTube.SearchFilter.FILTER_ARTIST).getOrNull() }
-                val albumsDeferred = async { YouTube.search(query, YouTube.SearchFilter.FILTER_ALBUM).getOrNull() }
+                val songsDeferred = async { YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).logSearchFailure().getOrNull() }
+                val artistsDeferred = async { YouTube.search(query, YouTube.SearchFilter.FILTER_ARTIST).logSearchFailure().getOrNull() }
+                val albumsDeferred = async { YouTube.search(query, YouTube.SearchFilter.FILTER_ALBUM).logSearchFailure().getOrNull() }
 
                 val songsResult = songsDeferred.await()
                 val artistsResult = artistsDeferred.await()
@@ -303,19 +304,19 @@ class SearchStateHolder @Inject constructor(
                 items.addAll(mixedItems)
             }
             SearchFilterType.SONGS -> {
-                val result = YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).getOrNull()
+                val result = YouTube.search(query, YouTube.SearchFilter.FILTER_SONG).logSearchFailure().getOrNull()
                 lastContinuationToken = result?.continuation
                 result?.items?.filterIsInstance<SongItem>()?.filterVideo(pureYtMusicOnly)?.forEach { items.add(SearchResultItem.SongItem(it.toNativeSong())) }
             }
             SearchFilterType.ARTISTS -> {
-                val result = YouTube.search(query, YouTube.SearchFilter.FILTER_ARTIST).getOrNull()
+                val result = YouTube.search(query, YouTube.SearchFilter.FILTER_ARTIST).logSearchFailure().getOrNull()
                 lastContinuationToken = result?.continuation
                 result?.items?.filterIsInstance<ArtistItem>()?.forEach { a ->
                     items.add(SearchResultItem.ArtistItem(Artist(id = ytArtistId(a.title), name = a.title, songCount = 0, imageUrl = a.thumbnail, channelId = a.id)))
                 }
             }
             SearchFilterType.ALBUMS -> {
-                val result = YouTube.search(query, YouTube.SearchFilter.FILTER_ALBUM).getOrNull()
+                val result = YouTube.search(query, YouTube.SearchFilter.FILTER_ALBUM).logSearchFailure().getOrNull()
                 lastContinuationToken = result?.continuation
                 result?.items?.filterIsInstance<AlbumItem>()?.forEach { a ->
                     val longId = ytAlbumId(a.title)
@@ -326,7 +327,7 @@ class SearchStateHolder @Inject constructor(
                 }
             }
             SearchFilterType.PLAYLISTS -> {
-                val result = YouTube.search(query, YouTube.SearchFilter.FILTER_FEATURED_PLAYLIST).getOrNull()
+                val result = YouTube.search(query, YouTube.SearchFilter.FILTER_FEATURED_PLAYLIST).logSearchFailure().getOrNull()
                 lastContinuationToken = result?.continuation
                 result?.items?.filterIsInstance<PlaylistItem>()?.forEach { p ->
                     items.add(SearchResultItem.PlaylistItem(Playlist(id = p.id, name = p.title, songIds = emptyList(), coverImageUri = p.thumbnail, source = "YOUTUBE")))
@@ -334,7 +335,7 @@ class SearchStateHolder @Inject constructor(
             }
             SearchFilterType.VIDEOS -> {
                 if (!pureYtMusicOnly) {
-                    val result = YouTube.search(query, YouTube.SearchFilter.FILTER_VIDEO).getOrNull()
+                    val result = YouTube.search(query, YouTube.SearchFilter.FILTER_VIDEO).logSearchFailure().getOrNull()
                     lastContinuationToken = result?.continuation
                     result?.items?.filterIsInstance<SongItem>()?.forEach { items.add(SearchResultItem.SongItem(it.toNativeSong())) }
                 }
@@ -395,4 +396,9 @@ class SearchStateHolder @Inject constructor(
 
     private fun ytAlbumId(name: String): Long =
         -(16_000_000_000_000L + kotlin.math.abs(name.lowercase().hashCode().toLong()))
+}
+
+/** Logs the real cause of a failed YouTube search (otherwise swallowed by getOrNull()). */
+private fun <T> Result<T>.logSearchFailure(): Result<T> = onFailure { e ->
+    UmihiHelper.printe("YouTube search failed: ${e::class.java.simpleName}: ${e.message}")
 }

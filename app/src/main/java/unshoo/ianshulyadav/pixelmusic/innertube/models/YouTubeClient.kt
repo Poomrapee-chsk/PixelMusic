@@ -78,14 +78,14 @@ data class YouTubeClient(
 
         val WEB = YouTubeClient(
             clientName = "WEB",
-            clientVersion = "2.20260114.00.00",
+            clientVersion = "2.20260708.00.00",
             clientId = "1",
             userAgent = USER_AGENT_WEB,
         )
 
         val WEB_REMIX = YouTubeClient(
             clientName = "WEB_REMIX",
-            clientVersion = "1.20260114.01.00",
+            clientVersion = "1.20260707.12.00",
             clientId = "67",
             userAgent = USER_AGENT_WEB,
             loginSupported = true,
@@ -94,7 +94,7 @@ data class YouTubeClient(
 
         val WEB_CREATOR = YouTubeClient(
             clientName = "WEB_CREATOR",
-            clientVersion = "1.20260114.00.00",
+            clientVersion = "1.20260708.06.00",
             clientId = "62",
             userAgent = USER_AGENT_WEB,
             loginSupported = true,
@@ -104,7 +104,7 @@ data class YouTubeClient(
 
         val TVHTML5 = YouTubeClient(
             clientName = "TVHTML5",
-            clientVersion = "7.20260114.00.00",
+            clientVersion = "7.20260707.07.00",
             clientId = "7",
             userAgent = "Mozilla/5.0(SMART-TV; Linux; Tizen 4.0.0.2) AppleWebkit/605.1.15 (KHTML, like Gecko) SamsungBrowser/9.2 TV Safari/605.1.15",
             loginSupported = true,
@@ -239,7 +239,7 @@ data class YouTubeClient(
 
         val MWEB = YouTubeClient(
             clientName = "MWEB",
-            clientVersion = "2.20260114.00.00",
+            clientVersion = "2.20260708.05.00",
             clientId = "2",
             userAgent = "Mozilla/5.0 (Linux; Android 15; Pixel 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Mobile Safari/537.36",
             friendlyName = "Mobile Web",
@@ -247,7 +247,7 @@ data class YouTubeClient(
 
         val WEB_SAFARI = YouTubeClient(
             clientName = "WEB",
-            clientVersion = "2.20260114.00.00",
+            clientVersion = "2.20260708.00.00",
             clientId = "1",
             userAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7_4) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.3 Safari/605.1.15",
             friendlyName = "Web (Safari)",
@@ -255,7 +255,7 @@ data class YouTubeClient(
 
         val WEB_EMBEDDED = YouTubeClient(
             clientName = "WEB_EMBEDDED_PLAYER",
-            clientVersion = "1.20260114.00.00",
+            clientVersion = "2.20260708.00.00",
             clientId = "56",
             userAgent = USER_AGENT_WEB,
             friendlyName = "Web Embedded Player",
@@ -264,7 +264,7 @@ data class YouTubeClient(
 
         val WEB_MUSIC = YouTubeClient(
             clientName = "WEB_REMIX",
-            clientVersion = "1.20260114.01.00",
+            clientVersion = "1.20260707.12.00",
             clientId = "67",
             userAgent = USER_AGENT_WEB,
             friendlyName = "Web Music (YouTube Music)",

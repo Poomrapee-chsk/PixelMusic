@@ -1374,6 +1374,11 @@ object YouTube {
             setLogin = setLogin,
             authState = authState,
         ).body<PlayerResponse>()
+    }.onFailure { e ->
+        com.unshoo.pixelmusic.data.remote.youtube.UmihiHelper.printe(
+            "player() request failed for client ${client.clientName} v${client.clientVersion}: " +
+                "${e::class.java.simpleName}: ${e.message?.take(300)}"
+        )
     }
 
     suspend fun registerPlayback(
